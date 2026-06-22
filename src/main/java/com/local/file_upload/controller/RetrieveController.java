@@ -1,6 +1,7 @@
 package com.local.file_upload.controller;
 
 
+import com.local.file_upload.aspect.Audited;
 import com.local.file_upload.service.RetrieveService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -8,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/local/download")
@@ -17,7 +20,8 @@ public class RetrieveController {
     RetrieveService retrieveService;
 
     @GetMapping
-    public ResponseEntity<byte[]> retrieveFile(@RequestParam String docId) {
+    @Audited(action = "RETRIEVE")
+    public ResponseEntity<byte[]> retrieveFile(@RequestParam UUID docId, @RequestParam String customerId) {
 
         return retrieveService.retrieveFile(docId);
     }

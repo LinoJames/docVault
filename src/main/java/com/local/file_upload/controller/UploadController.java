@@ -1,6 +1,7 @@
 package com.local.file_upload.controller;
 
 
+import com.local.file_upload.aspect.Audited;
 import com.local.file_upload.dto.ResponseDto;
 import com.local.file_upload.service.UploadService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,7 @@ public class UploadController {
     UploadService uploadService;
 
     @PostMapping
+    @Audited(action = "UPLOAD")
     public ResponseEntity<ResponseDto> uploadFile(@RequestParam MultipartFile file
             , @RequestParam String docType, @RequestParam(required = false) String fileName,
                                                   @RequestParam String customerId) {

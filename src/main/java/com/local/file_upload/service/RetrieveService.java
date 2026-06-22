@@ -21,15 +21,15 @@ public class RetrieveService {
     @Autowired
     FileUplaodRepository fileUplaodRepository;
 
-    public ResponseEntity<byte[]> retrieveFile(String docId) {
+    public ResponseEntity<byte[]> retrieveFile(UUID docId) {
 
-        try {
+        /*try {
             UUID uuid = UUID.fromString(docId);
         } catch (Exception exception) {
             throw new RequestValidationException("Invalid docId/UUID provided");
-        }
+        }*/
 
-        FileUpload file = fileUplaodRepository.findById(UUID.fromString(docId))
+        FileUpload file = fileUplaodRepository.findById(docId)
                 .orElseThrow(() -> new FileNotFoundException("docId does not match any record"));
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setContentType(MediaType.APPLICATION_PDF);
