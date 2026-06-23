@@ -7,6 +7,8 @@ import com.local.file_upload.enums.StatusEnum;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -25,7 +27,7 @@ public class AuditAspect {
     }
 
     @Around("@annotation(audited)")
-    public Object aspectLog(Audited audited, ProceedingJoinPoint proceedingJoinPoint) throws Throwable{
+    public Object aspectLog(ProceedingJoinPoint proceedingJoinPoint, Audited audited) throws Throwable{
 
         String user = userIdentityResolver.resolveIdentity();
         AuditLog auditLog = new AuditLog();
@@ -35,12 +37,14 @@ public class AuditAspect {
             if(audited.action().equalsIgnoreCase("UPLOAD")) {
                 auditLog.setUrl("/local/upload");
 
-                ResponseDto result = (ResponseDto) proceedingJoinPoint.proceed();
+                ResponseEntity<?> responseEntity = (ResponseEntity<?>) proceedingJoinPoint.proceed();
+                ResponseDto result = (ResponseDto) responseEntity.getBody();
+                assert result != null;
                 auditLog.setDocId(result.getDocId());
                 auditLog.setStatus(StatusEnum.SUCCESS);
                 auditLog.setTimestamp(Instant.now());
                 auditLogRepository.save(auditLog);
-                return result;
+                return new ResponseEntity<>(result, HttpStatus.OK);
             } else {
                 auditLog.setUrl("/local/download");
                 auditLog.setDocId((UUID) proceedingJoinPoint.getArgs()[0]);
