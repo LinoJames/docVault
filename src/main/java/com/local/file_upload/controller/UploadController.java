@@ -23,10 +23,10 @@ public class UploadController {
     @PostMapping
     @Audited(action = "UPLOAD")
     public ResponseEntity<ResponseDto> uploadFile(@RequestParam MultipartFile file
-            , @RequestParam String docType, @RequestParam(required = false) String fileName,
-                                                  @RequestParam String customerId) {
+            , @RequestParam String docType, @RequestParam(required = false) String fileName
+                                                  ) {
 
-        ResponseDto responseDto = uploadService.uploadFile(file, docType, fileName, customerId);
+        ResponseDto responseDto = uploadService.uploadFile(file, docType, fileName);
         return new ResponseEntity<>(responseDto, HttpStatus.OK);
     }
 }

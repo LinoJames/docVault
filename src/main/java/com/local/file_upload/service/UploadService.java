@@ -2,6 +2,7 @@ package com.local.file_upload.service;
 
 import com.local.file_upload.Exception.FileTransferException;
 import com.local.file_upload.Repository.FileUplaodRepository;
+import com.local.file_upload.Utils.Utils;
 import com.local.file_upload.dto.ResponseDto;
 import com.local.file_upload.entity.FileUpload;
 import lombok.extern.slf4j.Slf4j;
@@ -19,10 +20,12 @@ public class UploadService {
     @Autowired
     FileUplaodRepository fileUplaodRepository;
 
-    public ResponseDto uploadFile(MultipartFile file, String doctype, String fileName, String customerId) {
+    public ResponseDto uploadFile(MultipartFile file, String doctype, String fileName) {
 
         String finalFileName = fileName==null
                 || fileName.isEmpty() ? file.getOriginalFilename() : fileName;
+
+        String customerId = Utils.getCustomerIdFromContext();
 
         FileUpload fileUpload = new FileUpload();
         fileUpload.setFileName(finalFileName);

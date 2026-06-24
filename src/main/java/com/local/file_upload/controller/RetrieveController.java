@@ -21,7 +21,7 @@ public class RetrieveController {
 
     @GetMapping
     @Audited(action = "RETRIEVE")
-    public ResponseEntity<byte[]> retrieveFile(@RequestParam UUID docId, @RequestParam String customerId) {
+    public ResponseEntity<byte[]> retrieveFile(@RequestParam UUID docId) {
 
         return retrieveService.retrieveFile(docId);
     }
