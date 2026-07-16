@@ -1,6 +1,7 @@
 package com.local.file_upload.entity;
 
 
+import com.local.file_upload.enums.ActionType;
 import com.local.file_upload.enums.StatusEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -33,4 +34,10 @@ public class AuditLog {
     private StatusEnum status;
 
     private Instant timestamp;
+
+    @Column(unique = true, nullable = true)
+    private UUID eventId;
+
+    @Enumerated(EnumType.STRING)
+    private ActionType actionType;
 }

@@ -2,6 +2,7 @@ package com.local.file_upload.controller;
 
 
 import com.local.file_upload.aspect.Audited;
+import com.local.file_upload.enums.ActionType;
 import com.local.file_upload.service.RetrieveService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,7 @@ public class RetrieveController {
     RetrieveService retrieveService;
 
     @GetMapping
-    @Audited(action = "RETRIEVE")
+    @Audited(action = ActionType.RETRIEVE)
     public ResponseEntity<byte[]> retrieveFile(@RequestParam UUID docId) {
 
         return retrieveService.retrieveFile(docId);
